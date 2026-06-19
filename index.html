@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Pathfinding Visualizer (BFS vs DFS)</h1>
+
+      <div class="toolbar">
+        <button id="startMode">Start Node</button>
+        <button id="endMode">End Node</button>
+        <button id="wallMode">Wall Mode</button>
+        <button id="bfsBtn">Run BFS</button>
+        <button id="dfsBtn">Run DFS</button>
+        <button id="clearBtn">Reset</button>
+      </div>
+
+      <div id="stats">
+        <p>Mode: <span id="modeText">Wall Mode</span></p>
+        <p id="result">Place Start, End and Walls.</p>
+      </div>
+
+      <div id="grid" class="grid"></div>
+    </div>
+    <script src="new.js"></script>
+  </body>
+</html>

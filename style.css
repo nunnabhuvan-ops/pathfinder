@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background:
+    radial-gradient(circle at top left, #3b82f6 0%, transparent 30%),
+    radial-gradient(circle at bottom right, #8b5cf6 0%, transparent 30%),
+    #0f172a;
+  color: white;
+}
+
+.container {
+  width: 95%;
+  max-width: 1400px;
+  padding: 30px;
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.toolbar button {
+  border: none;
+  outline: none;
+  padding: 12px 24px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.toolbar button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+#startMode {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+#endMode {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+#wallMode {
+  background: linear-gradient(135deg, #475569, #64748b);
+}
+
+#bfsBtn {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+
+#dfsBtn {
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+}
+
+#clearBtn {
+  background: linear-gradient(135deg, #ea580c, #f97316);
+}
+
+#stats {
+  width: fit-content;
+  margin: 0 auto 25px;
+  padding: 18px 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+#modeText {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+#result {
+  margin-top: 10px;
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(20, 35px);
+  justify-content: center;
+  gap: 3px;
+}
+
+.cell {
+  width: 35px;
+  height: 35px;
+  background: #1e293b;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cell:hover {
+  transform: scale(1.08);
+}
+
+.wall {
+  background: linear-gradient(135deg, #0f172a, #000000);
+}
+
+.start {
+  background: linear-gradient(135deg, #16a34a, #4ade80);
+  box-shadow:
+    0 0 12px #22c55e,
+    0 0 25px #22c55e;
+}
+
+.end {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  box-shadow:
+    0 0 12px #ef4444,
+    0 0 25px #ef4444;
+}
+
+.visited {
+  animation: visit 0.3s ease;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+}
+
+.path {
+  animation: pathAnim 0.4s ease;
+  background: linear-gradient(135deg, #f59e0b, #facc15);
+  box-shadow:
+    0 0 10px #facc15,
+    0 0 20px #facc15;
+}
+
+@keyframes visit {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pathAnim {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(20, 25px);
+  }
+
+  .cell {
+    width: 25px;
+    height: 25px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+}
